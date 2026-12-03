@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wai Yan Min Thin &amp; Sain Lei Phyu — Wedding Invitation</title>
+
+  <!-- Luxury Editorial Fonts: Cinzel, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       MIDNIGHT SAPPHIRE & CHAMPAGNE GOLD LUXURY PALETTE
+       ========================================================================== */
+    :root {
+      --bg-outer: #060e1d;
+      --bg-mid: #0b1933;
+      --bg-glow: #11264a;
+
+      --env-sapphire-top: #11264a;
+      --env-sapphire-mid: #0b1933;
+      --env-sapphire-deep: #060e1d;
+
+      --gold-primary: #d8b467;
+      --gold-light: #f3dca2;
+      --gold-deep: #9e7b32;
+      --gold-border: rgba(216, 180, 103, 0.58);
+
+      --card-ivory: #f6efe2;
+      --card-ivory-edge: #ebe0cc;
+      --card-ink: #0b1933;
+      --card-ink-gold: #9e7b32;
+      --card-ink-muted: #394b6b;
+
+      /* Explicit guaranteed mobile-first dimensions (iPhone 11+ & Android) */
+      --env-w: min(94vw, 480px);
+      --env-h: calc(min(94vw, 480px) * 0.675);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      color: var(--card-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       STAGE & AMBIENT GOLD DUST MOTES
+       ========================================================================== */
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      background: radial-gradient(circle at 50% 35%, #0f2347 0%, #060e1d 75%);
+      padding: 16px 3vw;
+    }
+
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       3D ENVELOPE CONTAINER (Explicit Width & Height, Zero Clip-Path/Overflow Culling)
+       ========================================================================== */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .envelope-wrapper.is-dimmed {
+      transform: translateY(34vh) scale(0.84);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .envelope-body {
+      width: var(--env-w);
+      height: var(--env-h);
+      min-height: 220px;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .envelope-body.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* ==========================================================================
+       FRONT FACE (Starts at 0deg — 100% Visible, Upright Stamp & Kanote Borders)
+       ========================================================================== */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg) translateZ(2px);
+      background:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)' opacity='0.08'/%3E%3C/svg%3E"),
+        linear-gradient(148deg, var(--env-sapphire-top) 0%, var(--env-sapphire-mid) 58%, var(--env-sapphire-deep) 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow:
+        0 24px 50px rgba(2, 6, 15, 0.85),
+        inset 0 0 0 5px rgba(6, 14, 29, 0.55),
+        inset 0 0 0 6px rgba(216, 180, 103, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kanote-front-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Top-Right Perforated Postage Stamp (Strictly Upright, Non-Mirrored) */
+    .postage-stamp {
+      position: absolute;
+      top: clamp(14px, 3.8vw, 22px);
+      right: clamp(14px, 3.8vw, 22px);
+      width: clamp(64px, 16.5vw, 80px);
+      height: clamp(74px, 19vw, 92px);
+      background: linear-gradient(155deg, #11264a 0%, #060e1d 100%);
+      border: 1.5px dashed var(--gold-light);
+      box-shadow:
+        0 0 0 3px #0b1933,
+        0 0 0 4px rgba(216, 180, 103, 0.6),
+        0 6px 14px rgba(2, 6, 15, 0.75);
+      border-radius: 3px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .stamp-inner {
+      width: 100%;
+      height: 100%;
+      border: 0.85px solid rgba(243, 220, 162, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      text-align: center;
+    }
+
+    .stamp-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.48rem, 1.8vw, 0.62rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .stamp-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.36rem, 1.25vw, 0.45rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(243, 220, 162, 0.88);
+    }
+
+    .postmark-waves {
+      position: absolute;
+      top: clamp(26px, 6.5vw, 38px);
+      right: clamp(70px, 18vw, 90px);
+      width: clamp(44px, 11vw, 58px);
+      height: 22px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Center Embossed Champagne Gold Kanote Wreath Crest */
+    .front-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .crest-medallion {
+      position: relative;
+      width: clamp(72px, 18.5vw, 88px);
+      height: clamp(72px, 18.5vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crest-wreath-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .crest-monogram {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.12rem, 4.3vw, 1.48rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(4, 9, 20, 0.9);
+    }
+
+    .front-script-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.25rem, 4.6vw, 1.62rem);
+      color: var(--gold-light);
+      text-shadow: 0 2px 10px rgba(4, 9, 20, 0.85);
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       BACK FACE (Strictly Layered Positive translateZ Pocket Sandwich)
+       ========================================================================== */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg) translateZ(2px);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      background: linear-gradient(155deg, var(--env-sapphire-top) 0%, var(--env-sapphire-deep) 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 24px 50px rgba(2, 6, 15, 0.85);
+    }
+
+    /* Layer 1 (translateZ: 1px): Deep Sapphire Interior + Burmese Kanote Upper Lip */
+    .pocket-inner-wall {
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      transform: translateZ(1px);
+      z-index: 1;
+      background-color: #060e1d;
+      background-image:
+        radial-gradient(circle at 50% 28%, rgba(243, 220, 162, 0.2), transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f3dca2' stroke-width='0.95' stroke-opacity='0.38'%3E%3Cpath d='M36 4 C40 16, 52 18, 46 28 C56 24, 62 34, 50 38 C62 42, 56 52, 46 48 C52 58, 40 60, 36 68 C32 60, 20 58, 26 48 C16 52, 10 42, 22 38 C10 34, 16 24, 26 28 C20 18, 32 16, 36 4 Z'/%3E%3Cpath d='M36 16 C40 24, 48 28, 36 36 C24 28, 32 24, 36 16 Z'/%3E%3Cpath d='M36 56 C40 48, 48 44, 36 36 C24 44, 32 48, 36 56 Z'/%3E%3Ccircle cx='36' cy='36' r='3' fill='%23d8b467' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+      box-shadow: inset 0 8px 20px rgba(2, 5, 14, 0.8);
+    }
+
+    .inner-upper-lip-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      background: linear-gradient(180deg, rgba(216, 180, 103, 0.28) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(243, 220, 162, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Layer 2 (translateZ: 2px): Ivory Parchment Letter Tucked INSIDE Pocket */
+    .pocket-letter-preview {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 6%;
+      transform: translateZ(2px) translateY(0%);
+      z-index: 2;
+      background: radial-gradient(circle at 50% 45%, var(--card-ivory) 60%, var(--card-ivory-edge) 100%);
+      border: 1.5px solid var(--gold-deep);
+      border-radius: 5px;
+      box-shadow: 0 4px 16px rgba(2, 6, 15, 0.55);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pocket-letter-preview::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 0.75px solid rgba(158, 123, 50, 0.55);
+      pointer-events: none;
+    }
+
+    /* Slides UPWARD out of the envelope pocket while staying sandwiched in front of inner wall & behind lower pocket flaps */
+    .pocket-letter-preview.is-emerging {
+      transform: translateZ(2px) translateY(-64%);
+    }
+
+    .preview-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.46rem, 1.7vw, 0.56rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--card-ink-gold);
+      margin-top: 2px;
+    }
+
+    .preview-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.84rem, 3.2vw, 1.08rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--card-ink);
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    .preview-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1rem, 3.6vw, 1.25rem);
+      color: var(--card-ink-gold);
+      display: block;
+      line-height: 0.95;
+    }
+
+    .preview-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.5rem, 1.8vw, 0.6rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--card-ink-muted);
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(158, 123, 50, 0.4);
+      width: 82%;
+    }
+
+    /* Layer 3 (translateZ: 3px): Front Pocket Flaps SVG (Covers bottom of emerging letter!) */
+    .pocket-front-flaps {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(3px);
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 8px;
+    }
+
+    /* Layer 4 (translateZ: 4px -> 0px after 90deg): Top Triangular Hinged Flap */
+    .top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: translateZ(4px) rotateX(0deg);
+      z-index: 4;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .top-flap.is-open {
+      transform: translateZ(4px) rotateX(180deg);
+    }
+
+    /* Once rotated past 90deg, drop behind pocket-letter-preview (translateZ: 2px) so letter rises cleanly in front of opened flap */
+    .top-flap.is-behind-letter {
+      transform: translateZ(0px) rotateX(180deg);
+      z-index: 1;
+    }
+
+    .top-flap-outer {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .top-flap-inner {
+      position: absolute;
+      inset: 0;
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Layer 5 (translateZ: 5px): Embossed Champagne Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(5px) scale(1);
+      z-index: 5;
+      width: clamp(82px, 21vw, 96px);
+      height: clamp(82px, 21vw, 96px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .wax-seal.is-dissolved {
+      transform: translate(-50%, -62%) translateZ(5px) scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wax-seal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(2, 6, 15, 0.78));
+    }
+
+    .wax-seal-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.7rem, 2.5vw, 0.86rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #3a2707;
+      text-align: center;
+      line-height: 1.12;
+      text-shadow: 0 1px 0 rgba(255, 244, 214, 0.72);
+      padding: 0 8px;
+    }
+
+    /* ==========================================================================
+       TAP HINT & TOP-CORNER REPLAY BUTTON
+       ========================================================================== */
+    .tap-hint {
+      margin-top: clamp(20px, 4.5vh, 30px);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.66rem, 2.4vw, 0.76rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      animation: pulseHint 2.6s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; text-shadow: 0 0 14px rgba(243, 220, 162, 0.5); }
+    }
+
+    .tap-hint::before,
+    .tap-hint::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .tap-hint.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .replay-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--card-ivory);
+      background: rgba(6, 14, 29, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-primary);
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(2, 6, 15, 0.7);
+    }
+
+    .replay-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .replay-btn:hover {
+      background: #11264a;
+      border-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       FULL EXPANDED SCROLLABLE INVITATION CARD (Warm Ivory Parchment #f6efe2)
+       ========================================================================== */
+    .full-invitation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 3vw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .full-invitation-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .full-card-scroll {
+      width: min(94vw, 500px);
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: radial-gradient(circle at 50% 42%, var(--card-ivory) 58%, var(--card-ivory-edge) 100%);
+      border-radius: 8px;
+      padding: 10px 10px 36px 10px;
+      box-shadow:
+        0 30px 70px rgba(2, 6, 15, 0.88),
+        0 0 0 1.5px var(--gold-primary);
+      transform: translateY(28px) scale(0.95);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(158, 123, 50, 0.5) transparent;
+    }
+
+    .full-invitation-overlay.is-active .full-card-scroll {
+      transform: translateY(0) scale(1);
+    }
+
+    .full-card-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .full-card-scroll::-webkit-scrollbar-thumb {
+      background: rgba(158, 123, 50, 0.5);
+      border-radius: 4px;
+    }
+
+    .card-inner-frame {
+      position: relative;
+      width: 100%;
+      border: 1.5px solid var(--gold-deep);
+      border-radius: 6px;
+      padding: clamp(22px, 5vw, 32px) clamp(16px, 4.5vw, 28px) 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(11px, 2.2vh, 15px);
+    }
+
+    .card-inner-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.8px solid rgba(158, 123, 50, 0.55);
+      pointer-events: none;
+    }
+
+    .card-corner-kanote {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      color: var(--gold-deep);
+      pointer-events: none;
+    }
+    .cc-tl { top: 7px; left: 7px; }
+    .cc-tr { top: 7px; right: 7px; transform: scaleX(-1); }
+    .cc-bl { bottom: 7px; left: 7px; transform: scaleY(-1); }
+    .cc-br { bottom: 7px; right: 7px; transform: scale(-1, -1); }
+
+    .card-monogram-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--card-ink-gold);
+      padding: 4px 14px;
+      border: 1px solid rgba(158, 123, 50, 0.55);
+      border-radius: 999px;
+      background: rgba(216, 180, 103, 0.14);
+    }
+
+    .card-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.6rem, 2.2vw, 0.7rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--card-ink-gold);
+    }
+
+    .card-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.6vw, 1.15rem);
+      color: var(--card-ink-muted);
+    }
+
+    .couple-names-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0;
+    }
+
+    .person-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.36rem, 5.3vw, 1.92rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.22;
+      color: var(--card-ink);
+      text-transform: uppercase;
+    }
+
+    .ampersand-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.7rem, 5.8vw, 2.2rem);
+      color: var(--card-ink-gold);
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    .datetime-box {
+      width: 100%;
+      padding: 11px 8px;
+      border-top: 1px solid rgba(158, 123, 50, 0.45);
+      border-bottom: 1px solid rgba(158, 123, 50, 0.45);
+      background: rgba(216, 180, 103, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.78rem, 3.1vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--card-ink);
+    }
+
+    .time-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.62rem, 2.3vw, 0.72rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--card-ink-gold);
+    }
+
+    .location-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .venue-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.18rem, 4.3vw, 1.44rem);
+      font-weight: 700;
+      color: var(--card-ink);
+      line-height: 1.24;
+    }
+
+    .venue-city {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.96rem, 3.5vw, 1.1rem);
+      font-weight: 500;
+      color: var(--card-ink-muted);
+    }
+
+    .action-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .btn-sapphire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.62rem, 2.3vw, 0.72rem);
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--card-ivory);
+      background: linear-gradient(135deg, #11264a 0%, #0b1933 100%);
+      border: 1.2px solid var(--gold-deep);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(11, 25, 51, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-sapphire:hover {
+      background: linear-gradient(135deg, #9e7b32 0%, #7d5f22 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.62rem, 2.3vw, 0.7rem);
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--card-ink);
+      background: rgba(216, 180, 103, 0.16);
+      border: 1px solid rgba(158, 123, 50, 0.65);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-gold-outline:hover {
+      background: rgba(216, 180, 103, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MONETARY WEDDING GIFT SECTION (Tap-to-Copy Cards)
+       ========================================================================== */
+    .gift-block {
+      width: 100%;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(158, 123, 50, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gift-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.86rem, 3.2vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--card-ink);
+    }
+
+    .gift-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 3.2vw, 1rem);
+      color: var(--card-ink-muted);
+      line-height: 1.34;
+    }
+
+    .gift-cards-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .gift-card-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px solid rgba(158, 123, 50, 0.6);
+      border-radius: 7px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 2px 8px rgba(11, 25, 51, 0.06);
+    }
+
+    .gift-card-btn:active {
+      transform: scale(0.985);
+    }
+
+    .gift-card-btn.is-copied {
+      background: rgba(216, 180, 103, 0.22);
+      border-color: var(--gold-deep);
+    }
+
+    .gift-card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gift-bank-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.62rem, 2.25vw, 0.7rem);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--card-ink-gold);
+    }
+
+    .gift-acc-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.88rem, 3.5vw, 1.02rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--card-ink);
+      user-select: all;
+    }
+
+    .copy-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.6rem, 2.1vw, 0.68rem);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--card-ivory);
+      background: linear-gradient(135deg, #11264a 0%, #0b1933 100%);
+      border: 1px solid var(--gold-deep);
+      border-radius: 999px;
+    }
+
+    .gift-card-btn.is-copied .copy-pill {
+      background: linear-gradient(135deg, #1b5e3a 0%, #124228 100%);
+      border-color: #2f855a;
+      color: #ffffff;
+    }
+
+    /* Floating Clipboard Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 90;
+      padding: 10px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--card-ivory);
+      background: rgba(6, 14, 29, 0.96);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(2, 6, 15, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <!-- Ambient Champagne Gold Dust Motes -->
+    <canvas id="ambient-particles" aria-hidden="true"></canvas>
+
+    <!-- ======================================================================
+         3D ENVELOPE STAGE (Explicit Width & Height, Zero Culling)
+         ====================================================================== -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope-body" id="envelopeBody" role="button" tabindex="0" aria-label="Tap Envelope to Open Wedding Invitation">
+
+        <!-- ==================================================================
+             FRONT FACE: Midnight Sapphire + Burmese Kanote Borders + Stamp
+             ================================================================== -->
+        <div class="envelope-front">
+          <!-- Burmese Kanote (ပန်းကနုတ်) Ornamental Frame & Four Corner Lotus-Flame Scrolls -->
+          <svg class="kanote-front-svg" viewBox="0 0 480 324" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="champagneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3dca2" />
+                <stop offset="50%" stop-color="#d8b467" />
+                <stop offset="100%" stop-color="#9e7b32" />
+              </linearGradient>
+              <pattern id="kanoteBorderUnit" width="32" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 12 C4 4, 12 4, 16 12 C20 4, 28 4, 32 12" stroke="url(#champagneGrad)" stroke-width="1.15" fill="none"/>
+                <path d="M8 12 C11 7, 13 7, 16 12 C19 7, 21 7, 24 12" stroke="#f3dca2" stroke-width="0.7" fill="none"/>
+                <circle cx="16" cy="5" r="1.2" fill="#f3dca2"/>
+              </pattern>
+            </defs>
+
+            <!-- Double Hairline Gold Frame -->
+            <rect x="8" y="8" width="464" height="308" rx="5" stroke="url(#champagneGrad)" stroke-width="1.25" stroke-opacity="0.9"/>
+            <rect x="20" y="20" width="440" height="284" rx="3" stroke="url(#champagneGrad)" stroke-width="0.8" stroke-opacity="0.65"/>
+
+            <!-- Continuous Kanote Flame-Scroll Edge Bands -->
+            <rect x="44" y="6" width="392" height="14" fill="url(#kanoteBorderUnit)" opacity="0.9"/>
+            <rect x="44" y="304" width="392" height="14" fill="url(#kanoteBorderUnit)" opacity="0.9" transform="rotate(180 240 311)"/>
+            <rect x="-102" y="155" width="236" height="14" fill="url(#kanoteBorderUnit)" opacity="0.9" transform="rotate(-90 16 162)"/>
+            <rect x="346" y="155" width="236" height="14" fill="url(#kanoteBorderUnit)" opacity="0.9" transform="rotate(90 464 162)"/>
+
+            <!-- 4 Corner Burmese Kanote Lotus-Flame Flourishes -->
+            <g transform="translate(8,8)" stroke="url(#champagneGrad)" stroke-width="1.2">
+              <path d="M2 44 C2 22, 10 10, 44 2 C26 12, 18 20, 14 38 Z" fill="rgba(216,180,103,0.2)"/>
+              <path d="M6 34 C8 18, 18 8, 34 6" stroke-width="1.1"/>
+              <circle cx="15" cy="15" r="2.2" fill="#f3dca2"/>
+            </g>
+            <g transform="translate(472,8) scale(-1,1)" stroke="url(#champagneGrad)" stroke-width="1.2">
+              <path d="M2 44 C2 22, 10 10, 44 2 C26 12, 18 20, 14 38 Z" fill="rgba(216,180,103,0.2)"/>
+              <path d="M6 34 C8 18, 18 8, 34 6" stroke-width="1.1"/>
+              <circle cx="15" cy="15" r="2.2" fill="#f3dca2"/>
+            </g>
+            <g transform="translate(8,316) scale(1,-1)" stroke="url(#champagneGrad)" stroke-width="1.2">
+              <path d="M2 44 C2 22, 10 10, 44 2 C26 12, 18 20, 14 38 Z" fill="rgba(216,180,103,0.2)"/>
+              <path d="M6 34 C8 18, 18 8, 34 6" stroke-width="1.1"/>
+              <circle cx="15" cy="15" r="2.2" fill="#f3dca2"/>
+            </g>
+            <g transform="translate(472,316) scale(-1,-1)" stroke="url(#champagneGrad)" stroke-width="1.2">
+              <path d="M2 44 C2 22, 10 10, 44 2 C26 12, 18 20, 14 38 Z" fill="rgba(216,180,103,0.2)"/>
+              <path d="M6 34 C8 18, 18 8, 34 6" stroke-width="1.1"/>
+              <circle cx="15" cy="15" r="2.2" fill="#f3dca2"/>
+            </g>
+          </svg>
+
+          <!-- Postmark Wave Lines -->
+          <svg class="postmark-waves" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+            <path d="M2 6 Q 10 2, 18 6 T 34 6 T 50 6 T 62 6" stroke="#f3dca2" stroke-width="0.95"/>
+            <path d="M2 12 Q 10 8, 18 12 T 34 12 T 50 12 T 62 12" stroke="#f3dca2" stroke-width="0.95"/>
+            <path d="M2 18 Q 10 14, 18 18 T 34 18 T 50 18 T 62 18" stroke="#f3dca2" stroke-width="0.95"/>
+          </svg>
+
+          <!-- Top-Right Perforated Postage Stamp ("Wai & Sain" & "09 MAY 2027" Upright) -->
+          <div class="postage-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <svg width="24" height="16" viewBox="0 0 36 22" fill="none">
+                <path d="M18 2 C20 8, 24 11, 18 18 C12 11, 16 8, 18 2 Z" stroke="#f3dca2" stroke-width="1.2" fill="rgba(243,220,162,0.24)"/>
+                <path d="M18 18 C11 16, 6 12, 5 7 C10 8, 14 12, 18 18 Z" stroke="#f3dca2" stroke-width="1"/>
+                <path d="M18 18 C25 16, 30 12, 31 7 C26 8, 22 12, 18 18 Z" stroke="#f3dca2" stroke-width="1"/>
+              </svg>
+              <div class="stamp-names" id="frontStampNames">Wai &amp; Sain</div>
+              <div class="stamp-date" id="frontStampDate">09 MAY 2027</div>
+            </div>
+          </div>
+
+          <!-- Center Embossed Champagne Gold Kanote Wreath Crest with "W & S" -->
+          <div class="front-crest">
+            <div class="crest-medallion">
+              <svg class="crest-wreath-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="url(#champagneGrad)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <circle cx="50" cy="50" r="38" stroke="#f3dca2" stroke-width="0.9" stroke-opacity="0.75"/>
+                <path d="M50 4 C53 10, 56 12, 50 16 C44 12, 47 10, 50 4 Z" fill="#f3dca2"/>
+                <path d="M50 96 C53 90, 56 88, 50 84 C44 88, 47 90, 50 96 Z" fill="#f3dca2"/>
+                <path d="M4 50 C10 47, 12 44, 16 50 C12 56, 10 53, 4 50 Z" fill="#d8b467"/>
+                <path d="M96 50 C90 47, 88 44, 84 50 C88 56, 90 53, 96 50 Z" fill="#d8b467"/>
+              </svg>
+              <span class="crest-monogram" id="frontCrestMonogram">W &amp; S</span>
+            </div>
+            <span class="front-script-label">Wedding Invitation</span>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             BACK FACE: Strictly Sandwiched 3D Pocket Layers (Letter Inside Pocket)
+             ================================================================== -->
+        <div class="envelope-back">
+          <!-- Layer 1 (translateZ: 1px): Deep Sapphire Interior + Burmese Kanote Upper Lip -->
+          <div class="pocket-inner-wall">
+            <div class="inner-upper-lip-band" aria-hidden="true">
+              <svg width="240" height="16" viewBox="0 0 240 16" fill="none">
+                <path d="M0 8 C15 2, 25 14, 40 8 C55 2, 65 14, 80 8 C95 2, 105 14, 120 8 C135 2, 145 14, 160 8 C175 2, 185 14, 200 8 C215 2, 225 14, 240 8" stroke="#f3dca2" stroke-width="1.2"/>
+                <circle cx="120" cy="8" r="2.5" fill="#f3dca2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Layer 2 (translateZ: 2px): Warm Ivory Parchment Letter INSIDE Pocket -->
+          <div class="pocket-letter-preview" id="pocketLetterPreview">
+            <span class="preview-kicker">Together With Their Families</span>
+            <div class="preview-names">
+              <span id="previewGroom">Wai Yan Min Thin</span>
+              <span class="preview-amp">&amp;</span>
+              <span id="previewBride">Sain Lei Phyu</span>
+            </div>
+            <div class="preview-date" id="previewDate">Sunday, 09-May-2027</div>
+          </div>
+
+          <!-- Layer 3 (translateZ: 3px): Front Pocket Flaps SVG (Covers bottom of emerging letter!) -->
+          <svg class="pocket-front-flaps" viewBox="0 0 480 324" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="leftFlapGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#11264a" />
+                <stop offset="100%" stop-color="#0b1933" />
+              </linearGradient>
+              <linearGradient id="rightFlapGrad" x1="100%" y1="0%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#11264a" />
+                <stop offset="100%" stop-color="#0b1933" />
+              </linearGradient>
+              <linearGradient id="bottomFlapGrad" x1="50%" y1="100%" x2="50%" y2="35%">
+                <stop offset="0%" stop-color="#060e1d" />
+                <stop offset="75%" stop-color="#0b1933" />
+                <stop offset="100%" stop-color="#11264a" />
+              </linearGradient>
+            </defs>
+
+            <!-- Left Triangular Pocket Flap -->
+            <polygon points="0,0 250,168 0,324" fill="url(#leftFlapGrad)" />
+            <line x1="0" y1="0" x2="250" y2="168" stroke="#d8b467" stroke-width="1.2" stroke-opacity="0.72" />
+            <line x1="0" y1="7" x2="243" y2="171" stroke="#f3dca2" stroke-width="0.7" stroke-dasharray="6 4" stroke-opacity="0.75" />
+
+            <!-- Right Triangular Pocket Flap -->
+            <polygon points="480,0 230,168 480,324" fill="url(#rightFlapGrad)" />
+            <line x1="480" y1="0" x2="230" y2="168" stroke="#d8b467" stroke-width="1.2" stroke-opacity="0.72" />
+            <line x1="480" y1="7" x2="237" y2="171" stroke="#f3dca2" stroke-width="0.7" stroke-dasharray="6 4" stroke-opacity="0.75" />
+
+            <!-- Bottom V-Pocket Flap (Covers lower half of letter at translateZ: 3px) -->
+            <polygon points="0,324 240,144 480,324" fill="url(#bottomFlapGrad)" />
+            <polyline points="0,324 240,144 480,324" stroke="#f3dca2" stroke-width="1.6" stroke-opacity="0.92" fill="none" />
+            <polyline points="10,324 240,152 470,324" stroke="#d8b467" stroke-width="0.85" stroke-dasharray="8 4" stroke-opacity="0.85" fill="none" />
+
+            <!-- Burmese Kanote Medallion at Bottom Pocket Apex -->
+            <g transform="translate(240, 162)" stroke="#f3dca2" stroke-width="1.15">
+              <path d="M0 -12 C4 -4, 12 -2, 0 10 C-12 -2, -4 -4, 0 -12 Z" fill="rgba(216,180,103,0.28)" />
+              <path d="M-16 4 C-10 -2, -6 2, 0 6 C6 2, 10 -2, 16 4" fill="none" />
+            </g>
+
+            <!-- Outer Border Frame -->
+            <rect x="4" y="4" width="472" height="316" rx="6" stroke="#d8b467" stroke-width="1.1" stroke-opacity="0.75" />
+          </svg>
+
+          <!-- Layer 4 (translateZ: 4px -> 0px when opened): Top Hinged Triangular Flap SVG -->
+          <div class="top-flap" id="topFlap">
+            <!-- Outer Face (Midnight Sapphire + Champagne Gold Kanote V-Border) -->
+            <svg class="top-flap-outer" viewBox="0 0 480 188" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="topFlapOuterGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#11264a" />
+                  <stop offset="100%" stop-color="#0b1933" />
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 480,0 240,188" fill="url(#topFlapOuterGrad)" />
+              <polyline points="0,0 240,188 480,0" stroke="#f3dca2" stroke-width="1.7" stroke-opacity="0.92" fill="none" />
+              <polyline points="12,0 240,178 468,0" stroke="#d8b467" stroke-width="0.85" stroke-dasharray="7 4" stroke-opacity="0.8" fill="none" />
+            </svg>
+
+            <!-- Inner Face (Burmese Kanote Pattern Lining revealed on open) -->
+            <svg class="top-flap-inner" viewBox="0 0 480 188" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <defs>
+                <pattern id="innerFlapKanote" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <rect width="60" height="60" fill="#060e1d" />
+                  <g fill="none" stroke="#f3dca2" stroke-width="0.95" stroke-opacity="0.48">
+                    <path d="M30 4 C34 14, 44 16, 38 24 C46 21, 52 29, 42 32 C52 35, 46 43, 38 40 C44 48, 34 50, 30 56 C26 50, 16 48, 22 40 C14 43, 8 35, 18 32 C8 29, 14 21, 22 24 C16 16, 26 14, 30 4 Z" />
+                    <circle cx="30" cy="30" r="2.5" fill="#d8b467" fill-opacity="0.55" />
+                  </g>
+                </pattern>
+              </defs>
+              <polygon points="0,0 480,0 240,188" fill="url(#innerFlapKanote)" />
+              <polyline points="0,0 240,188 480,0" stroke="#f3dca2" stroke-width="1.8" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Layer 5 (translateZ: 5px): Embossed Champagne Gold Wax Seal -->
+          <div class="wax-seal" id="waxSeal">
+            <svg class="wax-seal-svg" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="goldWaxGrad" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#f3dca2" />
+                  <stop offset="52%" stop-color="#d8b467" />
+                  <stop offset="100%" stop-color="#9e7b32" />
+                </radialGradient>
+              </defs>
+              <path d="M55 3 C62 11, 70 6, 76 13 C84 15, 86 24, 94 28 C98 36, 94 44, 102 51 C100 60, 93 65, 97 74 C90 81, 82 81, 81 90 C72 93, 66 88, 59 96 C50 96, 46 89, 37 92 C31 85, 23 86, 18 78 C19 69, 12 65, 11 56 C16 48, 11 40, 16 32 C24 28, 24 19, 32 16 C39 18, 45 10, 55 3 Z" fill="url(#goldWaxGrad)" />
+              <circle cx="55" cy="50" r="36" stroke="#fff4d6" stroke-width="1.2" stroke-opacity="0.55" />
+            </svg>
+            <span class="wax-seal-text" id="waxSealText">Wai &amp; Sain</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pulsing Tap Prompt -->
+      <div class="tap-hint" id="tapHint">Tap Envelope to Open</div>
+    </div>
+
+    <!-- ======================================================================
+         FULL EXPANDED SCROLLABLE INVITATION CARD (Warm Ivory Parchment #f6efe2)
+         ====================================================================== -->
+    <section class="full-invitation-overlay" id="fullCardOverlay" aria-live="polite">
+      <div class="full-card-scroll" id="fullCardScroll">
+        <div class="card-inner-frame">
+          <!-- Four Burmese Kanote Corner Flourishes -->
+          <svg class="card-corner-kanote cc-tl" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M2 38 C2 18, 10 8, 38 2 C22 10, 15 17, 12 32 Z" fill="rgba(216,180,103,0.18)" stroke="currentColor" stroke-width="1.15"/>
+            <path d="M6 28 C8 16, 16 8, 28 6" stroke="currentColor" stroke-width="0.85"/>
+            <circle cx="13" cy="13" r="1.8" fill="currentColor"/>
+          </svg>
+          <svg class="card-corner-kanote cc-tr" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M2 38 C2 18, 10 8, 38 2 C22 10, 15 17, 12 32 Z" fill="rgba(216,180,103,0.18)" stroke="currentColor" stroke-width="1.15"/>
+            <path d="M6 28 C8 16, 16 8, 28 6" stroke="currentColor" stroke-width="0.85"/>
+            <circle cx="13" cy="13" r="1.8" fill="currentColor"/>
+          </svg>
+          <svg class="card-corner-kanote cc-bl" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M2 38 C2 18, 10 8, 38 2 C22 10, 15 17, 12 32 Z" fill="rgba(216,180,103,0.18)" stroke="currentColor" stroke-width="1.15"/>
+            <path d="M6 28 C8 16, 16 8, 28 6" stroke="currentColor" stroke-width="0.85"/>
+            <circle cx="13" cy="13" r="1.8" fill="currentColor"/>
+          </svg>
+          <svg class="card-corner-kanote cc-br" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M2 38 C2 18, 10 8, 38 2 C22 10, 15 17, 12 32 Z" fill="rgba(216,180,103,0.18)" stroke="currentColor" stroke-width="1.15"/>
+            <path d="M6 28 C8 16, 16 8, 28 6" stroke="currentColor" stroke-width="0.85"/>
+            <circle cx="13" cy="13" r="1.8" fill="currentColor"/>
+          </svg>
+
+          <!-- Monogram Pill & Burmese Kanote Divider -->
+          <div class="card-monogram-badge" id="cardMonogramBadge">Wai &amp; Sain</div>
+
+          <svg width="200" height="20" viewBox="0 0 200 20" fill="none" aria-hidden="true">
+            <path d="M6 10 C28 10, 42 4, 62 10 C74 14, 84 5, 100 10 C116 5, 126 14, 138 10 C158 4, 172 10, 194 10" stroke="#9e7b32" stroke-width="1"/>
+            <path d="M100 2 C104 7, 107 10, 100 18 C93 10, 96 7, 100 2 Z" stroke="#9e7b32" stroke-width="1.1" fill="rgba(216,180,103,0.3)"/>
+          </svg>
+
+          <!-- Header -->
+          <p class="card-kicker" id="cardKicker">Together with their families</p>
+          <p class="card-lead" id="cardLead">Request the honor of your presence at the marriage of</p>
+
+          <!-- Groom & Bride Names -->
+          <div class="couple-names-group">
+            <h1 class="person-name" id="cardGroomName">Wai Yan Min Thin</h1>
+            <span class="ampersand-script">&amp;</span>
+            <h1 class="person-name" id="cardBrideName">Sain Lei Phyu</h1>
+          </div>
+
+          <!-- Wedding Date & Time -->
+          <div class="datetime-box">
+            <div class="date-text" id="cardDateText">Sunday, 09-May-2027</div>
+            <div class="time-text" id="cardTimeText">9:00 AM – 12:00 PM · Wedding Reception</div>
+          </div>
+
+          <!-- Location -->
+          <div class="location-box">
+            <div class="venue-title" id="cardVenueTitle">Oriental House (Myoma Kyaung St)</div>
+            <div class="venue-city" id="cardVenueCity">Yangon, Myanmar</div>
+          </div>
+
+          <!-- Save Date (.ics) & Open Map Buttons -->
+          <div class="action-buttons-row">
+            <button type="button" class="btn-sapphire" id="saveDateBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Save Date (.ics)</span>
+            </button>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Oriental+House,+Myoma+Kyaung+St,+Yangon,+Myanmar" class="btn-gold-outline" id="openMapBtn" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Open Map</span>
+            </a>
+          </div>
+
+          <!-- Monetary Wedding Gift Section (One-Tap Copy Cards) -->
+          <div class="gift-block">
+            <div class="gift-title">Monetary Wedding Gift</div>
+            <p class="gift-caption" id="giftCaptionText">Your presence is our greatest gift. Should you wish to honor us with a monetary blessing, tap any account below to copy:</p>
+            <div class="gift-cards-list" id="giftCardsList"></div>
+          </div>
+
+          <!-- Bottom Burmese Kanote Flourish -->
+          <svg width="170" height="18" viewBox="0 0 170 18" fill="none" aria-hidden="true">
+            <line x1="8" y1="9" x2="68" y2="9" stroke="#9e7b32" stroke-width="0.9" stroke-opacity="0.75"/>
+            <line x1="102" y1="9" x2="162" y2="9" stroke="#9e7b32" stroke-width="0.9" stroke-opacity="0.75"/>
+            <path d="M85 3 C88 7, 91 9, 85 15 C79 9, 82 7, 85 3 Z" stroke="#9e7b32" stroke-width="1" fill="rgba(216,180,103,0.28)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Clipboard Toast -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <!-- Top-Right Replay Envelope Button -->
+    <button type="button" class="replay-btn" id="replayBtn" aria-label="Replay Envelope Animation">
+      <span>↻ Replay Envelope</span>
+    </button>
+  </main>
+
+  <script>
+    /**
+     * ==========================================================================
+     * INVITATION_CONFIG — Customize names, date, venue, or gift accounts here
+     * ==========================================================================
+     */
+    const INVITATION_CONFIG = {
+      stampNames: "Wai & Sain",
+      stampDate: "09 MAY 2027",
+      crestInitials: "W & S",
+
+      kicker: "Together with their families",
+      leadText: "Request the honor of your presence at the marriage of",
+      groomName: "Wai Yan Min Thin",
+      brideName: "Sain Lei Phyu",
+
+      dateDisplay: "Sunday, 09-May-2027",
+      timeDisplay: "9:00 AM – 12:00 PM · Wedding Reception",
+
+      venueName: "Oriental House (Myoma Kyaung St)",
+      venueCity: "Yangon, Myanmar",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Oriental+House,+Myoma+Kyaung+St,+Yangon,+Myanmar",
+
+      hintText: "Tap Envelope to Open",
+      giftCaption: "Your presence is our greatest gift. Should you wish to honor us with a monetary blessing, tap any account below to copy:",
+
+      giftAccounts: [
+        {
+          provider: "OCBC Indonesia (Rp)",
+          number: "090810680265"
+        },
+        {
+          provider: "KBZ Pay",
+          number: "09251232819"
+        },
+        {
+          provider: "TNG (E-wallet)",
+          number: "120028444996"
+        }
+      ],
+
+      calendarEvent: {
+        title: "Wedding of Wai Yan Min Thin & Sain Lei Phyu",
+        startISO: "20270509T090000",
+        endISO: "20270509T120000",
+        location: "Oriental House (Myoma Kyaung St), Yangon, Myanmar",
+        description: "Wedding Celebration of Wai Yan Min Thin & Sain Lei Phyu at Oriental House (Myoma Kyaung St), Yangon, Myanmar."
+      }
+    };
+
+    /* ==========================================================================
+       MOBILE & GOOGLE SITES IFRAME-SAFE CLIPBOARD COPY
+       ========================================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = msg;
+      toast.classList.add("is-shown");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("is-shown");
+      }, 2200);
+    }
+
+    function copyToClipboard(text) {
+      return new Promise((resolve) => {
+        function fallbackExecCopy() {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "0";
+            ta.style.left = "-9999px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            resolve(ok);
+          } catch (e) {
+            resolve(false);
+          }
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => fallbackExecCopy());
+        } else {
+          fallbackExecCopy();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       HYDRATE DOM & RENDER MONETARY GIFT COPY CARDS
+       ========================================================================== */
+    (function populateInvitation() {
+      document.getElementById("frontStampNames").textContent = INVITATION_CONFIG.stampNames;
+      document.getElementById("frontStampDate").textContent = INVITATION_CONFIG.stampDate;
+      document.getElementById("frontCrestMonogram").textContent = INVITATION_CONFIG.crestInitials;
+      document.getElementById("waxSealText").textContent = INVITATION_CONFIG.stampNames;
+      document.getElementById("cardMonogramBadge").textContent = INVITATION_CONFIG.stampNames;
+
+      document.getElementById("previewGroom").textContent = INVITATION_CONFIG.groomName;
+      document.getElementById("previewBride").textContent = INVITATION_CONFIG.brideName;
+      document.getElementById("previewDate").textContent = INVITATION_CONFIG.dateDisplay;
+
+      document.getElementById("cardKicker").textContent = INVITATION_CONFIG.kicker;
+      document.getElementById("cardLead").textContent = INVITATION_CONFIG.leadText;
+      document.getElementById("cardGroomName").textContent = INVITATION_CONFIG.groomName;
+      document.getElementById("cardBrideName").textContent = INVITATION_CONFIG.brideName;
+      document.getElementById("cardDateText").textContent = INVITATION_CONFIG.dateDisplay;
+      document.getElementById("cardTimeText").textContent = INVITATION_CONFIG.timeDisplay;
+      document.getElementById("cardVenueTitle").textContent = INVITATION_CONFIG.venueName;
+      document.getElementById("cardVenueCity").textContent = INVITATION_CONFIG.venueCity;
+      document.getElementById("openMapBtn").setAttribute("href", INVITATION_CONFIG.mapUrl);
+      document.getElementById("tapHint").textContent = INVITATION_CONFIG.hintText;
+      document.getElementById("giftCaptionText").textContent = INVITATION_CONFIG.giftCaption;
+
+      const listEl = document.getElementById("giftCardsList");
+      INVITATION_CONFIG.giftAccounts.forEach((acc) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gift-card-btn";
+        btn.setAttribute("aria-label", `Copy ${acc.provider} ${acc.number}`);
+        btn.innerHTML = `
+          <div class="gift-card-details">
+            <span class="gift-bank-label">${acc.provider}</span>
+            <span class="gift-acc-number">${acc.number}</span>
+          </div>
+          <span class="copy-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="pill-text">Copy</span>
+          </span>
+        `;
+
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await copyToClipboard(acc.number);
+          const pillText = btn.querySelector(".pill-text");
+          btn.classList.add("is-copied");
+          pillText.textContent = "Copied ✓";
+          showToast(`Copied to clipboard! (${acc.provider})`);
+
+          setTimeout(() => {
+            btn.classList.remove("is-copied");
+            pillText.textContent = "Copy";
+          }, 2200);
+        });
+
+        listEl.appendChild(btn);
+      });
+    })();
+
+    /* ==========================================================================
+       EXACT 3D ENVELOPE CHOREOGRAPHY
+       0ms:    Envelope flips 180deg (rotateY(180deg)) to back face
+       750ms:  Wax seal dissolves/scales out
+       1050ms: Top flap hinges open (rotateX(180deg)) revealing Kanote inner lip
+       1450ms: Top flap drops behind letter (translateZ: 0px) past 90deg
+       1650ms: Letter slides upward (translateY(-64%)) out of inside envelope pocket
+       2450ms: Expands into full-width touch-scrollable invitation card
+       ========================================================================== */
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const envelopeBody = document.getElementById("envelopeBody");
+    const waxSeal = document.getElementById("waxSeal");
+    const topFlap = document.getElementById("topFlap");
+    const pocketLetterPreview = document.getElementById("pocketLetterPreview");
+    const tapHint = document.getElementById("tapHint");
+    const fullCardOverlay = document.getElementById("fullCardOverlay");
+    const fullCardScroll = document.getElementById("fullCardScroll");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let isAnimating = false;
+    let isOpen = false;
+    let stepTimers = [];
+
+    function resetTimers() {
+      stepTimers.forEach((id) => clearTimeout(id));
+      stepTimers = [];
+    }
+
+    function playOpenAnimation() {
+      if (isAnimating || isOpen) return;
+      isAnimating = true;
+
+      tapHint.classList.add("is-hidden");
+
+      // 0ms: Flip 180deg to back face
+      envelopeBody.classList.add("is-flipped");
+
+      // 750ms: Dissolve & scale out wax seal
+      stepTimers.push(setTimeout(() => {
+        waxSeal.classList.add("is-dissolved");
+        spawnGoldBurst();
+      }, 750));
+
+      // 1050ms: Hinge open top flap
+      stepTimers.push(setTimeout(() => {
+        topFlap.classList.add("is-open");
+      }, 1050));
+
+      // 1475ms: Once top flap passes 90deg, move behind pocket letter (translateZ: 0px)
+      stepTimers.push(setTimeout(() => {
+        topFlap.classList.add("is-behind-letter");
+      }, 1475));
+
+      // 1650ms: Slide letter upward from INSIDE the envelope pocket
+      stepTimers.push(setTimeout(() => {
+        pocketLetterPreview.classList.add("is-emerging");
+      }, 1650));
+
+      // 2450ms: Expand into centered, touch-scrollable invitation card
+      stepTimers.push(setTimeout(() => {
+        fullCardScroll.scrollTop = 0;
+        envelopeWrapper.classList.add("is-dimmed");
+        fullCardOverlay.classList.add("is-active");
+        replayBtn.classList.add("is-visible");
+        isAnimating = false;
+        isOpen = true;
+      }, 2450));
+    }
+
+    function replayEnvelopeAnimation() {
+      if (isAnimating) return;
+      resetTimers();
+      isOpen = false;
+
+      replayBtn.classList.remove("is-visible");
+      fullCardOverlay.classList.remove("is-active");
+      envelopeWrapper.classList.remove("is-dimmed");
+
+      stepTimers.push(setTimeout(() => {
+        pocketLetterPreview.classList.remove("is-emerging");
+      }, 220));
+
+      stepTimers.push(setTimeout(() => {
+        topFlap.classList.remove("is-behind-letter", "is-open");
+      }, 650));
+
+      stepTimers.push(setTimeout(() => {
+        waxSeal.classList.remove("is-dissolved");
+      }, 1050));
+
+      stepTimers.push(setTimeout(() => {
+        envelopeBody.classList.remove("is-flipped");
+        tapHint.classList.remove("is-hidden");
+      }, 1350));
+    }
+
+    envelopeBody.addEventListener("click", playOpenAnimation);
+    tapHint.addEventListener("click", playOpenAnimation);
+    envelopeBody.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        playOpenAnimation();
+      }
+    });
+    replayBtn.addEventListener("click", replayEnvelopeAnimation);
+
+    /* ==========================================================================
+       SAVE DATE (.ICS CALENDAR FILE DOWNLOAD)
+       ========================================================================== */
+    document.getElementById("saveDateBtn").addEventListener("click", () => {
+      const ev = INVITATION_CONFIG.calendarEvent;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wai & Sain Wedding Invitation//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${ev.startISO}`,
+        `DTEND:${ev.endISO}`,
+        `SUMMARY:${ev.title}`,
+        `LOCATION:${ev.location}`,
+        `DESCRIPTION:${ev.description}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", "Wai-and-Sain-09-May-2027.ics");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    /* ==========================================================================
+       AMBIENT CHAMPAGNE GOLD DUST MOTES
+       ========================================================================== */
+    const canvas = document.getElementById("ambient-particles");
+    const ctx = canvas.getContext("2d");
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const motes = [];
+    const COUNT = Math.min(30, Math.floor((w * h) / 24000));
+    for (let i = 0; i < COUNT; i++) {
+      motes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.0 + Math.random() * 1.9,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -0.12 - Math.random() * 0.22,
+        alpha: 0.16 + Math.random() * 0.34,
+        phase: Math.random() * Math.PI * 2,
+        burst: false
+      });
+    }
+
+    function spawnGoldBurst() {
+      const rect = envelopeBody.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 22; i++) {
+        const angle = (Math.PI * 2 * i) / 22;
+        const speed = 1.2 + Math.random() * 2.2;
+        motes.push({
+          x: cx,
+          y: cy,
+          r: 1.4 + Math.random() * 1.8,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.3,
+          alpha: 0.9,
+          phase: 0,
+          burst: true,
+          life: 1.0
+        });
+      }
+    }
+
+    function renderMotes() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = motes.length - 1; i >= 0; i--) {
+        const p = motes[i];
+        p.phase += 0.02;
+        p.x += p.vx + Math.sin(p.phase) * 0.15;
+        p.y += p.vy;
+
+        if (p.burst) {
+          p.life -= 0.024;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          if (p.life <= 0) {
+            motes.splice(i, 1);
+            continue;
+          }
+        } else {
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+        }
+
+        const alpha = p.burst ? p.alpha * p.life : p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+        g.addColorStop(0, `rgba(243, 220, 162, ${alpha})`);
+        g.addColorStop(0.55, `rgba(216, 180, 103, ${alpha * 0.5})`);
+        g.addColorStop(1, "rgba(216, 180, 103, 0)");
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      requestAnimationFrame(renderMotes);
+    }
+
+    window.onload = function () {
+      renderMotes();
+    };
+  </script>
+</body>
+</html>
